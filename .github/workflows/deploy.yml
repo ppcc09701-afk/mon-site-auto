@@ -2,7 +2,7 @@ name: Deploy Static Site
 
 on:
   push:
-    branches: [« main »]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: « pages »
+  group: "pages"
   cancel-in-progress: false
 
 jobs:
@@ -21,21 +21,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      # Étape 1 : Récupérer le code
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Étape 2 : Configurer GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
-      # Étape 3 : Upload des fichiers
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
-      # Étape 4 : Déployer
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
